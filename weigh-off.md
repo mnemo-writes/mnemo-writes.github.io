@@ -60,9 +60,8 @@ pushed on it."
 There were about forty people in the parking lot of the Agway, most of them
 growers, standing in the particular way growers stand at weigh-offs, which is
 with their arms folded so nobody can see them hoping. Linda Tremblay's
-pumpkin, which was next, was still on her trailer under a quilt. Linda had
-not taken the quilt off. Linda would not take the quilt off until Deborah was
-weighed, and everyone knew why, and nobody said it.
+pumpkin, which was next, was still on her trailer. Linda had taken its quilt
+off and was folding it on the tailgate. She had folded it once already.
 
 "Okay," Bev said. "Gary. Sling."
 
@@ -83,13 +82,15 @@ knew turned out to be from the newspaper and had only meant to take a photo.
 
 "It's lopsided," said four people.
 
-Gary got back on the forklift. He lifted. The pallet came free of the ground
-by about an inch and hung there, and the sling creaked, and Deborah swung very
-slightly to the left, toward the lopsided side, and stopped.
+Gary got back on the forklift. He lifted. Deborah came free of the pallet
+by about an inch, and the sling creaked, and she swung very slightly to the
+left, toward the lopsided side, and stopped. Gary carried her to the platform
+scale and lowered her onto it. The men took off the sling. Gary backed away.
 
-Everyone looked at the readout. Bev looked at the readout. Kevin, who had been
-told to hold the light on the pumpkin, held it on the readout, and Bev took it
-off him and pointed it back at the pumpkin.
+Everyone looked at the readout. Bev crouched beside the platform to check
+for a trailing strap. Kevin, who had been told to hold the light on the
+pumpkin, held it on the readout, and Bev took it off him and pointed it back
+at the pumpkin.
 
 "We're waiting for it to stop moving."
 
@@ -97,30 +98,29 @@ off him and pointed it back at the pumpkin.
 
 "The number hasn't stopped."
 
-The number was going up and down by two pounds, which was the wind, or the
-forklift's engine, or Ron breathing. Then it went down by two and stayed.
+The number was going up and down by two pounds. Ron looked at Bev's hand,
+resting on the edge of the platform. She took it off. The number went down
+by two and stayed.
 
 Bev wrote it on the clipboard first. She always wrote it first and said it
 second, ever since a man in 2017 had argued she'd said a different number
 from the one she wrote.
 
-"Pallet tare is thirty-eight," she said. "Sling is on the forks so it's not
-in. Gross is eighteen hundred and forty-four. Net is eighteen hundred and
-six."
+"Eighteen hundred and six," she said.
 
-Ron did the arithmetic in his head, though she had just done it, and then
-did it again.
+Ron looked at the number, then down at the pumpkin, then back at the number.
 
 "Is that good," said Kevin.
 
-"It's very good," Bev said. "Put it down, Gary. Slow."
+"It's very good," Bev said. "Back on the pallet, Gary. Slow."
 
-Gary put it down slow. Ron's son-in-law shook Ron's hand. The man from the
-newspaper took the photo after all. Ron put his palm flat on the top of the
-pumpkin, on the slumped bit, and kept it there for a while, and then he took
-it off and wiped it on his jeans, because there was dew.
+They got the sling around her again. Gary put her back on the pallet slow.
+Ron's son-in-law shook Ron's hand. The man from the newspaper took the photo
+after all. Ron put his palm flat on the top of the pumpkin, on the slumped
+bit, and kept it there for a while, and then he took it off and wiped it on
+his jeans, because there was dew.
 
-On her trailer, Linda Tremblay started folding back the quilt.
+Linda Tremblay left the quilt on the tailgate and put on her gloves.
 
 "Next," said Bev. "Linda. Gary, back it up. Kev, go get the other sling, this
 one's wet."
