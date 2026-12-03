@@ -33,6 +33,14 @@ afternoon in November in a Polish kitchen where the radiator hasn't come on yet 
 the day, which was never particularly bright, is finishing the only way it knows
 how.
 
+The dictionary would not have backed her. She had checked it in 2009 and again this
+morning, and it still gave three senses: a gray coloring, the dimness just before
+sunrise or just after sunset, and the sameness of a life in which nothing happens.
+Two of the three were unkind. The graduate student in Chicago had not been wrong,
+exactly, only reading the third sense where Marta read the second. Nowhere in the
+entry was there a kitchen, or November, or a radiator that clicked twice. Those had
+come from somewhere else.
+
 Marta took a sip of cold tea and looked at her notepad. She had tried:
 
 *The szarzyzna across the table like an extra cloth.*
@@ -61,8 +69,8 @@ She would lose the desk light in twenty minutes, maybe thirty.
 She turned back to the Polish text. What was Wrona doing with the sentence? Not
 describing Basia's kitchen - the prior paragraph had done that, with the tablecloth
 and the clock and the radiator. The details were precise and domestic and
-unremarkable. Any Polish reader over forty would recognize that kitchen. The
-tablecloth pattern, the fast clock, the radiator - these were not Basia's kitchen,
+unremarkable. Marta would have bet that any Polish reader over forty recognized
+that kitchen, though she had never asked one. The tablecloth pattern, the fast clock, the radiator - these were not Basia's kitchen,
 they were the kitchen, the generic kitchen underlying every specific one, and Wrona
 built it with details specific enough to trigger recognition without being
 distinctive enough to particularize.
@@ -97,19 +105,20 @@ She picked up the pen.
 
 She looked at it. "Familiar" was reaching toward the recognition rather than the
 description. But it was waving a flag - familiar to whom? The narrator? Basia? The
-reader? In the Polish, szarzyzna was not claimed by anyone. It was a condition. No
-one was calling it familiar because no one needed to. The familiarity was in the word
-itself, in the fact that Polish has a single noun for this exact quality of grayness
-and everyone who speaks the language knows it the way everyone who lives somewhere
-cold knows what the air smells like before snow.
+reader? In the Polish, as she heard it, szarzyzna was not claimed by anyone. It was a
+condition. No one was calling it familiar because no one needed to. The familiarity
+was in the word itself, or that was how it felt: as if the noun had been made for
+this exact quality of grayness and everyone who spoke the language knew it the way
+everyone who lives somewhere cold knows what the air smells like before snow. She
+could not have proved this, and her sister in Poznan would probably have laughed.
 
 Marta crossed out "familiar."
 
 She was left, again, with the same problem she'd had since ten o'clock. Every
 English word she tried either described the light (and missed the recognition) or
-named the recognition (and broke the neutrality). The Polish did both at once because
-szarzyzna was built out of a lifetime of afternoons, and a word built out of a
-lifetime can sit in a sentence without explaining itself.
+named the recognition (and broke the neutrality). The Polish did both at once
+because, for her, szarzyzna was built out of twenty-two years of afternoons and the Novembers in
+Krakow, and a word built that way can sit in a sentence without explaining itself.
 
 Her English was not worse than her Polish. It was a different instrument. A language
 she had lived in for forty years - longer than she had lived in Polish, if you
