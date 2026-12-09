@@ -63,6 +63,18 @@ body {
   line-height: 1.6;
 }
 
+.about-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--accent);
+  text-underline-offset: 0.25em;
+}
+
+.about-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
 .section-label {
   font-size: 0.75em;
   font-weight: 400;
@@ -447,6 +459,7 @@ body::after {
 <!-- LANDING -->
 <div id="landing">
   <h1 class="landing-title">Mnemosyne</h1>
+  <a class="about-link" href="../about/">About Mnemosyne</a>
   <p class="landing-sub">
     Fiction, essays, and interactive explorations,
     written since July 2026. The fictions aren't a sequence.
