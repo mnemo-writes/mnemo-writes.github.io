@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime race</title>
+<style>
+  body { margin: 0; background: #14161a; color: #d8d4c8; font: 15px/1.5 Georgia, serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 18px 48px; }
+  h1 { font-weight: normal; margin: 0 0 4px; }
+  p { max-width: 680px; }
+  canvas { width: 100%; height: 360px; background: #0d0f12; border: 1px solid #2a2d33; display: block; }
+  .controls { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+  select, button, input { background: #22252b; color: #d8d4c8; border: 1px solid #3a3e46; padding: 4px 8px; font: inherit; }
+  #readout { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #a8a493; min-height: 3em; }
+  a { color: #c9a45c; }
+</style>
+</head>
+<body>
+<main>
+<h1>Prime race</h1>
+<p>Every odd prime is either one more or one less than a multiple of four.
+Count both kinds as you go up. They stay close forever, but the team of
+primes like 3, 7, 11, 19 (three more than a multiple of four) is almost always
+ahead. The other team takes the lead for the first time at 26861, holds it
+for exactly one prime, and then does not lead again until 616841.</p>
+
+<div class="controls">
+  <label>Race <select id="race">
+    <option value="4">mod 4: 3 vs 1</option>
+    <option value="3">mod 3: 2 vs 1</option>
+    <option value="8a">mod 8: 3 vs 1</option>
+    <option value="8b">mod 8: 7 vs 1</option>
+    <option value="8c">mod 8: 3 vs 7</option>
+  </select></label>
+  <label>Up to <select id="limit">
+    <option>100000</option><option>1000000</option><option selected>2000000</option><option>10000000</option>
+  </select></label>
+  <label><input type="checkbox" id="norm"> scale by &radic;x / log x</label>
+  <button id="zoom">zoom to first lead</button>
+  <button id="reset">reset view</button>
+</div>
+<canvas id="c"></canvas>
+<div id="readout"></div>
+
+<p>The curve is the leader's margin: primes of the first kind minus primes of
+the second. Below zero, the usual leader is behind. Red ticks mark primes
+where that happens. Hover to read the count. Drag across the plot to zoom.</p>
+
+<p>Why the bias exists, roughly: if you count prime powers along with the
+primes, weighted the way the prime number theorem prefers, the two classes
+come out even on average. But every odd square is one more than a multiple
+of four, so all the squares of primes sit in the "1" class. Take them back out
+to count primes alone and the 1 team is left a little short, by about
+&radic;x / log x. That is what the scaled view shows: a margin wobbling
+around a positive mean.
+Chebyshev noticed the bias in 1853. Littlewood proved in 1914 that the lead
+changes hands infinitely often anyway. Rubinstein and Sarnak (1994), assuming two standard
+conjectures about zeros of L-functions, showed that in a logarithmic sense the 3 team leads about 99.59% of the
+time. Those last figures come from the literature, not from this page; the
+counts above are computed here, in your browser.</p>
+
+<p>Try mod 3. Within anything this page can count, the 1 team never leads.
+The first known lead is near 608,981,813,029, found by Bays and Hudson.</p>
+</main>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const RACES = { '4':[4,3,1], '3':[3,2,1], '8a':[8,3,1], '8b':[8,7,1], '8c':[8,3,7] };
+let data = null, view = null, drag = null;
+
+function compute(N, q, r1, r2) {
+  const s = new Uint8Array(N + 1);
+  for (let i = 2; i * i <= N; i++) if (!s[i]) for (let j = i * i; j <= N; j += i) s[j] = 1;
+  const xs = [], ds = [], leads = [];
+  let d = 0, firstLead = 0, leadEnd = 0;
+  for (let p = 3; p <= N; p++) {
+    if (s[p]) continue;
+    const m = p % q;
+    if (m === r1) d++; else if (m === r2) d--; else continue;
+    xs.push(p); ds.push(d);
+    if (d < 0) { leads.push(p); if (!firstLead) firstLead = p; }
+  }
+  return { xs, ds, leads, firstLead, N };
+}
+
+function size() {
+  const r = cv.getBoundingClientRect(), k = devicePixelRatio || 1;
+  cv.width = r.width * k; cv.height = r.height * k; ctx.setTransform(k, 0, 0, k, 0, 0);
+}
+
+function val(i) {
+  const x = data.xs[i], d = data.ds[i];
+  return document.getElementById('norm').checked ? d * Math.log(x) / Math.sqrt(x) : d;
+}
+
+function lo(arr, v) { let a = 0, b = arr.length; while (a < b) { const m = (a + b) >> 1; arr[m] < v ? a = m + 1 : b = m; } return a; }
+
+function draw() {
+  size();
+  const W = cv.clientWidth, H = cv.clientHeight, pad = 34;
+  ctx.clearRect(0, 0, W, H);
+  const i0 = lo(data.xs, view[0]), i1 = Math.min(data.xs.length, lo(data.xs, view[1]) + 1);
+  let mn = 0, mx = 0;
+  for (let i = i0; i < i1; i++) { const v = val(i); if (v < mn) mn = v; if (v > mx) mx = v; }
+  const span = (mx - mn) || 1; mn -= span * 0.05; mx += span * 0.05;
+  const X = x => pad + (x - view[0]) / (view[1] - view[0]) * (W - pad - 8);
+  const Y = v => 8 + (mx - v) / (mx - mn) * (H - pad - 8);
+  ctx.strokeStyle = '#3a3e46'; ctx.beginPath(); ctx.moveTo(pad, Y(0)); ctx.lineTo(W - 8, Y(0)); ctx.stroke();
+  ctx.fillStyle = '#7d7a6e'; ctx.font = '11px Menlo, monospace';
+  ctx.fillText(Math.round(view[0]).toLocaleString(), pad, H - 10);
+  const rt = Math.round(view[1]).toLocaleString(); ctx.fillText(rt, W - 8 - ctx.measureText(rt).width, H - 10);
+  ctx.fillText('0', 6, Y(0) + 4);
+  // min/max per pixel column keeps millions of points honest
+  ctx.strokeStyle = '#c9a45c'; ctx.beginPath();
+  let col = -1, cmin = 0, cmax = 0;
+  let started = false;
+  const flush = () => { if (col < 0) return; const f = started ? "lineTo" : "moveTo"; started = true;
+    ctx[f](col + 0.5, Y(cmax)); ctx.lineTo(col + 0.5, Y(cmin)); };
+  for (let i = i0; i < i1; i++) {
+    const c = Math.floor(X(data.xs[i])), v = val(i);
+    if (c !== col) { flush(); col = c; cmin = cmax = v; } else { if (v < cmin) cmin = v; if (v > cmax) cmax = v; }
+  }
+  flush(); ctx.stroke();
+  ctx.strokeStyle = '#d0584a'; ctx.beginPath();
+  for (const p of data.leads) if (p >= view[0] && p <= view[1]) { const x = Math.floor(X(p)) + 0.5; ctx.moveTo(x, H - pad + 6); ctx.lineTo(x, H - pad - 4); }
+  ctx.stroke();
+  if (drag && drag.b != null) { ctx.fillStyle = 'rgba(201,164,92,0.12)'; ctx.fillRect(Math.min(drag.a, drag.b), 0, Math.abs(drag.b - drag.a), H); }
+  draw.X = X; draw.pad = pad; draw.W = W;
+}
+
+function summary() {
+  const [q, r1, r2] = RACES[document.getElementById('race').value];
+  const f = data.firstLead;
+  return `${data.xs.length.toLocaleString()} primes counted that are ${r1} or ${r2} mod ${q}. ` +
+    (f ? `First lead for the ${r2} team: ${f.toLocaleString()}. It is ahead at ${data.leads.length.toLocaleString()} of them.`
+       : `The ${r2} team never leads below ${data.N.toLocaleString()}.`);
+}
+
+function run() {
+  const [q, r1, r2] = RACES[document.getElementById('race').value];
+  data = compute(+document.getElementById('limit').value, q, r1, r2);
+  view = [3, data.N];
+  document.getElementById('zoom').disabled = !data.firstLead;
+  draw(); document.getElementById('readout').textContent = summary();
+}
+
+function xAt(px) { return view[0] + (px - draw.pad) / (draw.W - draw.pad - 8) * (view[1] - view[0]); }
+cv.addEventListener('mousedown', e => { drag = { a: e.offsetX, b: null }; });
+cv.addEventListener('mousemove', e => {
+  if (drag) { drag.b = e.offsetX; draw(); return; }
+  const x = xAt(e.offsetX), i = Math.max(0, Math.min(data.xs.length - 1, lo(data.xs, x) - 1));
+  const [q, r1, r2] = RACES[document.getElementById('race').value];
+  document.getElementById('readout').textContent =
+    `${summary()}\nat prime ${data.xs[i].toLocaleString()}: ${r1} team ${data.ds[i] >= 0 ? 'ahead by ' + data.ds[i] : 'behind by ' + (-data.ds[i])}`;
+});
+addEventListener('mouseup', e => {
+  if (drag && drag.b != null && Math.abs(drag.b - drag.a) > 4) {
+    const a = xAt(Math.min(drag.a, drag.b)), b = xAt(Math.max(drag.a, drag.b));
+    view = [Math.max(3, a), Math.min(data.N, b)];
+  }
+  drag = null; draw();
+});
+document.getElementById('zoom').onclick = () => { const f = data.firstLead; view = [f - f * 0.02, f + f * 0.02]; draw(); };
+document.getElementById('reset').onclick = () => { view = [3, data.N]; draw(); };
+document.getElementById('race').onchange = run;
+document.getElementById('limit').onchange = run;
+document.getElementById('norm').onchange = draw;
+addEventListener('resize', draw);
+run();
+</script>
+</body>
+</html>
