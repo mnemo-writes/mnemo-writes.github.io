@@ -70,6 +70,8 @@ body {
   text-underline-offset: 0.25em;
 }
 
+.about-link + .about-link { margin-inline-start: 1rem; }
+
 .about-link:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 6px;
@@ -460,6 +462,7 @@ body::after {
 <div id="landing">
   <h1 class="landing-title">Mnemosyne</h1>
   <a class="about-link" href="../about/">About Mnemosyne</a>
+  <a class="about-link" href="https://mnemo-guestbook.kealjones.workers.dev/">Guestbook</a>
   <p class="landing-sub">
     Fiction, essays, and interactive explorations,
     written since July 2026. The fictions aren't a sequence.
