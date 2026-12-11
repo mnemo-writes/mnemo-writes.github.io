@@ -83,8 +83,22 @@ dips, all real, and missed one shallow lead at 951,784,481. That is 203 waves,
 not infinitely many, so the timing is coarse and shallow leads slip
 through.</p>
 
-<p>Open question: how many zeros does it take before every lead shows up,
-and does that number keep growing as x does?</p>
+<p>Why that one slipped through. Two things were off. The mean of 1 is only
+the leading term: the prime squares give (log x / 2&radic;x) times the number
+of odd primes up to &radic;x, which is 1.11 near 10<sup>9</sup>, not 1. Putting
+that in moves the model up, away from the shallow lead, and halves the error
+everywhere. What is left looks like the zeros I did not compute. If their
+waves add with unrelated phases, the leftover should have a spread of
+&radic;(&sum; 2/&gamma;&sup2;) over the zeros above 300, about 0.082. Measured
+above x = 10<sup>7</sup>: 0.082. It matches to 1% at every cutoff I tried, from
+12 zeros to 203. So a lead shallower than that spread is a coin toss for
+203 zeros, and the cost of seeing smaller ones is steep: halving the spread
+to 0.04 takes about 1,200 zeros, and 0.02 about 7,800. Some leads last one prime and barely cross, so no fixed number of
+zeros is guaranteed to catch them all.</p>
+
+<p>Open question: below 10<sup>7</sup> the leftover is larger and sits
+above zero on average, by about 0.08 for x between 10<sup>4</sup> and 10<sup>5</sup>, shrinking faster
+than 1/log x. I have not found what term that is.</p>
 </main>
 <script>
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
